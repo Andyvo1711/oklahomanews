@@ -16,6 +16,8 @@ Even so, a digital present should still feel thoughtful, especially for someone 
 
 The Go Nails E-Gift Card, a nail salon gift card in digital form, pairs convenience with care.
 
+Early planners can start their Christmas and New Year gift list now and keep this idea close at hand for when the festivities arrive.
+
 ## Modern Format, Timeless Treat
 
 The pleasure of fresh nails or a restful pedicure does not change.
