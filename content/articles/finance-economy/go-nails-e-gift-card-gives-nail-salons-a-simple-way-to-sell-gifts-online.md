@@ -3,7 +3,7 @@ title: "Go Nails E-Gift Card Gives Nail Salons a Simple Way to Sell Gifts Online
 slug: "go-nails-e-gift-card-gives-nail-salons-a-simple-way-to-sell-gifts-online"
 excerpt: "Selling gift cards online can help nail salons collect money early, keep customers engaged and reach new people without printing a single card."
 category: "finance-economy"
-date: "2026-11-23"
+date: "2026-03-05"
 coverImage: "/images/go-nails-e-gift-card-b2b-16x9.jpg"
 featured: false
 region: "central-oklahoma"

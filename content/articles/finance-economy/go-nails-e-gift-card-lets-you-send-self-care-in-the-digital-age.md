@@ -3,7 +3,7 @@ title: "Go Nails E-Gift Card Lets You Send Self-Care in the Digital Age"
 slug: "go-nails-e-gift-card-lets-you-send-self-care-in-the-digital-age"
 excerpt: "Self-care can now be given digitally, a neat solution when picking a physical present proves tough."
 category: "finance-economy"
-date: "2026-12-17"
+date: "2026-06-12"
 coverImage: "/images/go-nails-e-gift-card-b2c-16x9.jpg"
 featured: false
 region: "central-oklahoma"
