@@ -1,25 +1,18 @@
 import type { Metadata } from "next";
 import {
   getArticlesByCategory,
-  getArticlesByRegion,
   getFeaturedArticles,
   getLatestArticles,
 } from "@/lib/articles";
 import { getRegionalHomepageGroups } from "@/lib/regions";
+import { categoryMap } from "@/config/categories";
 import { site } from "@/config/site";
-import { NewsBriefRail } from "@/components/NewsBriefRail";
-import { LeadDesk } from "@/components/LeadDesk";
-import { StatewideSnapshot } from "@/components/StatewideSnapshot";
-import { OkcTulsaSplitDesk } from "@/components/OkcTulsaSplitDesk";
-import { EducationReport } from "@/components/EducationReport";
-import { HealthAcrossOklahoma } from "@/components/HealthAcrossOklahoma";
-import { EnergyAgricultureDesk } from "@/components/EnergyAgricultureDesk";
-import { BusinessEconomyExchange } from "@/components/BusinessEconomyExchange";
-import { CommunityRoutes } from "@/components/CommunityRoutes";
-import { BeautyWellnessReview } from "@/components/BeautyWellnessReview";
-import { RegionalNewsboard } from "@/components/RegionalNewsboard";
-import { LatestNewsStream } from "@/components/LatestNewsStream";
+import { ArticleImage } from "@/components/ArticleImage";
+import { MoreLink, SectionHeading, StoryCard } from "@/components/Cards";
+import { CategorySection } from "@/components/CategorySection";
+import { CollectionBlock } from "@/components/CollectionBlock";
 import { NewsletterDemo } from "@/components/NewsletterDemo";
+import type { ArticlePreview, CategorySlug } from "@/types/article";
 import Link from "next/link";
 
 export const metadata: Metadata = {
@@ -34,109 +27,90 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  const featured = getFeaturedArticles(3);
-  const latest = getLatestArticles(20);
+  // Each story appears once on the page: every block claims what it shows.
+  const used = new Set<string>();
+  function take(pool: ArticlePreview[], count: number) {
+    const picked = pool.filter((a) => !used.has(a.slug)).slice(0, count);
+    picked.forEach((a) => used.add(a.slug));
+    return picked;
+  }
 
-  // Build a de-duplicated pool for the lead desk, preferring featured stories.
-  const leadPool = [...featured, ...latest].filter(
-    (article, index, all) => all.findIndex((a) => a.slug === article.slug) === index
-  );
-  const [leadMain, leadSecondary, ...leadRest] = leadPool;
+  const [lead, ...heroSide] = take([...getFeaturedArticles(3), ...getLatestArticles(12)], 3);
+  const byCategory = (category: CategorySlug, count: number) =>
+    take(getArticlesByCategory(category), count);
+  const collection = (category: CategorySlug) => ({
+    title: categoryMap[category].label,
+    description: categoryMap[category].introduction,
+    href: `/category/${category}`,
+    stories: byCategory(category, 4),
+  });
 
-  const statewideGroups = getRegionalHomepageGroups(1, [
-    "oklahoma-city-metro",
-    "tulsa-metro",
-    "central-oklahoma",
-    "eastern-oklahoma",
-    "western-oklahoma",
-    "southern-oklahoma",
-  ]);
-
-  const okcArticles = getArticlesByRegion("oklahoma-city-metro");
-  const tulsaArticles = getArticlesByRegion("tulsa-metro");
-
-  const educationArticles = getArticlesByCategory("education");
-  const healthcareArticles = getArticlesByCategory("healthcare");
-  const wellnessArticles = getArticlesByCategory("beauty-wellness");
-  const energyArticles = getArticlesByCategory("energy-agriculture");
-  const businessArticles = getArticlesByCategory("business-leaders");
-  const economyArticles = getArticlesByCategory("finance-economy");
-  const communityArticles = getArticlesByCategory("community");
-
-  const regionalGroups = getRegionalHomepageGroups(2);
-
-  const latestStream = getLatestArticles(12);
+  // One story per region, for the first four regions in homepage order.
+  const regional = getRegionalHomepageGroups(40)
+    .slice(0, 4)
+    .flatMap((g) => take(g.articles, 1));
 
   return (
     <>
-      <NewsBriefRail articles={latest.slice(0, 4)} />
-
-      {leadMain && leadSecondary && (
-        <LeadDesk main={leadMain} secondary={leadSecondary} topStories={leadRest} />
-      )}
-
-      <StatewideSnapshot groups={statewideGroups} />
-
-      {okcArticles.length > 0 && tulsaArticles.length > 0 && (
-        <OkcTulsaSplitDesk okc={okcArticles} tulsa={tulsaArticles} />
-      )}
-
-      {educationArticles.length >= 5 && (
-        <EducationReport
-          main={educationArticles[0]}
-          strip={educationArticles.slice(1, 5)}
-          secondary={educationArticles.slice(5, 9)}
-        />
-      )}
-
-      {healthcareArticles.length >= 5 && (
-        <HealthAcrossOklahoma
-          large={healthcareArticles.slice(0, 2)}
-          briefs={healthcareArticles.slice(2, 5)}
-          crossover={wellnessArticles[0]}
-        />
-      )}
-
-      {energyArticles.length >= 6 && (
-        <EnergyAgricultureDesk
-          energyStory={energyArticles[0]}
-          agricultureStory={energyArticles[1]}
-          supporting={energyArticles.slice(2, 6)}
-        />
-      )}
-
-      {businessArticles.length >= 2 && economyArticles.length >= 1 && (
-        <BusinessEconomyExchange
-          profile={businessArticles[0]}
-          analysis={economyArticles[0]}
-          compact={[...businessArticles.slice(2), ...economyArticles.slice(1)].slice(0, 5)}
-          imageStory={businessArticles[1]}
-        />
-      )}
-
-      <CommunityRoutes articles={communityArticles} />
-
-      {wellnessArticles.length >= 5 && (
-        <BeautyWellnessReview
-          feature={wellnessArticles[0]}
-          compact={wellnessArticles.slice(1, 5)}
-        />
-      )}
-
-      <RegionalNewsboard groups={regionalGroups} />
-
-      <section aria-label="Latest news" className="mx-auto max-w-6xl px-4 py-10 md:px-8">
-        <div className="flex items-baseline justify-between">
-          <h2 className="font-serif-heading text-2xl font-semibold text-storm-charcoal">
-            Latest News
-          </h2>
-          <Link href="/latest" className="text-sm font-medium text-prairie-blue hover:text-deep-sky">
-            View all latest
+      {lead && (
+        <section aria-label="Top stories" className="mx-auto max-w-6xl px-4 pb-12 pt-6 md:px-8">
+          <Link href={`/article/${lead.slug}`} className="group block" tabIndex={-1} aria-hidden="true">
+            <ArticleImage
+              src={lead.coverImage}
+              alt=""
+              aspectClassName="aspect-[3/2] md:aspect-[16/9]"
+              preload
+              sizes="(min-width: 1152px) 1088px, 100vw"
+            />
           </Link>
+
+          <div className="mt-7 grid gap-x-7 gap-y-10 lg:grid-cols-4">
+            <Link href={`/article/${lead.slug}`} className="group block lg:col-span-2">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-red-earth">
+                {categoryMap[lead.category].label}
+              </span>
+              <h1 className="font-serif-heading mt-2 text-3xl leading-tight text-storm-charcoal group-hover:text-prairie-blue md:text-[2.5rem] md:leading-[1.15]">
+                {lead.title}
+              </h1>
+              <p className="mt-4 text-base leading-relaxed text-muted-gray">{lead.excerpt}</p>
+            </Link>
+            <div className="grid grid-cols-2 content-start gap-x-5 md:gap-x-7 lg:col-span-2">
+              {heroSide.map((story) => (
+                <StoryCard key={story.slug} story={story} as="h2" sizes="(min-width: 1024px) 25vw, 50vw" />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <CollectionBlock
+        title="Across Oklahoma"
+        description="The newest reporting from the state's metros, small towns, and tribal communities, one story from each region."
+        href="/regions"
+        stories={regional}
+        tone="clay"
+      />
+
+      <CategorySection category="education" stories={byCategory("education", 7)} />
+      <CategorySection category="healthcare" stories={byCategory("healthcare", 7)} mirrored />
+
+      <CollectionBlock {...collection("energy-agriculture")} tone="wheat" />
+
+      <CategorySection category="business-leaders" stories={byCategory("business-leaders", 7)} />
+      <CategorySection category="finance-economy" stories={byCategory("finance-economy", 7)} mirrored />
+
+      <CollectionBlock {...collection("community")} tone="sky" />
+
+      <CategorySection category="beauty-wellness" stories={byCategory("beauty-wellness", 7)} />
+
+      <section aria-label="Latest news" className="mx-auto max-w-6xl px-4 py-12 md:px-8">
+        <SectionHeading title="Latest News" />
+        <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 md:gap-x-7 lg:grid-cols-4">
+          {take(getLatestArticles(80), 8).map((story) => (
+            <StoryCard key={story.slug} story={story} sizes="(min-width: 1024px) 25vw, 50vw" />
+          ))}
         </div>
-        <div className="mt-6">
-          <LatestNewsStream articles={latestStream} />
-        </div>
+        <MoreLink href="/latest" label="More latest news" />
       </section>
 
       <NewsletterDemo />

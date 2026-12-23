@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   getAllArticles,
@@ -11,6 +10,7 @@ import { categoryMap } from "@/config/categories";
 import { formatDisplayDate } from "@/lib/dates";
 import { CategoryLabel, RegionLabel } from "@/components/StoryMeta";
 import { ArticleImage } from "@/components/ArticleImage";
+import { SectionHeading, StoryCard } from "@/components/Cards";
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -52,12 +52,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
   return (
     <article className="mx-auto max-w-6xl px-4 py-10 md:px-8">
-      <div className="mx-auto max-w-[780px]">
-        <div className="flex flex-wrap items-center gap-3">
+      <div className="mx-auto max-w-[780px] text-center">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <CategoryLabel category={article.category} />
           <RegionLabel region={article.region} />
         </div>
-        <h1 className="font-serif-heading mt-3 text-3xl font-semibold leading-tight text-storm-charcoal md:text-4xl">
+        <h1 className="font-serif-heading mt-3 text-3xl leading-tight text-storm-charcoal md:text-5xl md:leading-[1.15]">
           {article.title}
         </h1>
         <p className="mt-4 text-lg text-muted-gray">{article.excerpt}</p>
@@ -65,16 +65,13 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       </div>
 
       <div className="mx-auto mt-8 max-w-[1180px]">
-        <div className="relative aspect-[16/9] w-full overflow-hidden bg-cloud-gray">
-          <Image
-            src={article.coverImage}
-            alt={article.title}
-            fill
-            sizes="(min-width: 1180px) 1180px, 100vw"
-            className="object-cover"
-            priority
-          />
-        </div>
+        <ArticleImage
+          src={article.coverImage}
+          alt={article.title}
+          aspectClassName="aspect-[16/9]"
+          sizes="(min-width: 1180px) 1180px, 100vw"
+          preload
+        />
         <p className="mt-2 text-xs text-muted-gray">{article.imageCredit}</p>
       </div>
 
@@ -93,35 +90,12 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
       </div>
 
       {related.length > 0 && (
-        <div className="mx-auto mt-12 max-w-[1180px] border-t border-border-stone pt-8">
-          <h2 className="font-serif-heading text-xl font-semibold text-storm-charcoal">
-            Related Stories
-          </h2>
-          <div className="mt-6 flex flex-col gap-8 lg:flex-row">
-            <Link href={`/article/${related[0].slug}`} className="group block lg:w-1/2">
-              <ArticleImage
-                src={related[0].coverImage}
-                alt={related[0].title}
-                aspectClassName="aspect-[16/9]"
-                sizes="(min-width: 1024px) 50vw, 100vw"
-              />
-              <h3 className="font-serif-heading mt-3 text-lg font-semibold leading-snug text-storm-charcoal group-hover:text-prairie-blue">
-                {related[0].title}
-              </h3>
-            </Link>
-            <ul className="divide-y divide-border-stone lg:w-1/2">
-              {related.slice(1, 4).map((story) => (
-                <li key={story.slug} className="py-3 first:pt-0">
-                  <CategoryLabel category={story.category} />
-                  <Link
-                    href={`/article/${story.slug}`}
-                    className="mt-1 block text-sm font-medium leading-snug text-storm-charcoal hover:text-prairie-blue"
-                  >
-                    {story.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        <div className="mt-14 border-t border-border-stone pt-10">
+          <SectionHeading title="Related Stories" />
+          <div className="mt-8 grid grid-cols-2 gap-x-5 gap-y-10 md:gap-x-7 lg:grid-cols-4">
+            {related.map((story) => (
+              <StoryCard key={story.slug} story={story} sizes="(min-width: 1024px) 25vw, 50vw" />
+            ))}
           </div>
         </div>
       )}

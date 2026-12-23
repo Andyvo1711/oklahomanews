@@ -11,6 +11,9 @@
   --color-deep-sky: #294b59;
   --color-red-earth: #a65f45;
   --color-wheat: #d6b978;
+  --color-tint-clay: #f6e6df;
+  --color-tint-wheat: #f7f0dc;
+  --color-tint-sky: #e5eef1;
 
   --background: var(--color-canvas-white);
   --foreground: var(--color-storm-charcoal);
@@ -27,6 +30,9 @@
   --color-deep-sky: var(--color-deep-sky);
   --color-red-earth: var(--color-red-earth);
   --color-wheat: var(--color-wheat);
+  --color-tint-clay: var(--color-tint-clay);
+  --color-tint-wheat: var(--color-tint-wheat);
+  --color-tint-sky: var(--color-tint-sky);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-serif: var(--font-source-serif);

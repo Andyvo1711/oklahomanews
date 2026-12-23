@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getAllArticles, paginateArticles } from "@/lib/articles";
 import { parsePageParam } from "@/lib/pagination";
-import { LatestNewsStream } from "@/components/LatestNewsStream";
+import { SectionHeading, StoryGrid } from "@/components/Cards";
 import { Pagination } from "@/components/Pagination";
 import { site } from "@/config/site";
 
@@ -25,17 +25,14 @@ export default async function LatestPage({ searchParams }: LatestPageProps) {
   const paginated = paginateArticles(all, page, PAGE_SIZE);
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 md:px-8">
-      <h1 className="font-serif-heading text-3xl font-semibold text-storm-charcoal md:text-4xl">
-        Latest News
-      </h1>
-      <p className="mt-3 max-w-2xl text-base text-muted-gray">
+    <div className="mx-auto max-w-6xl px-4 py-10 md:px-8">
+      <SectionHeading as="h1" title="Latest News" />
+      <p className="mt-4 max-w-2xl text-base text-muted-gray">
         The newest reporting from across Oklahoma, most recent first.
       </p>
-      <div className="mt-6 border-t border-border-stone" />
 
-      <div className="mt-8">
-        <LatestNewsStream articles={paginated.items} />
+      <div className="mt-8 border-t border-border-stone pt-10">
+        <StoryGrid stories={paginated.items} />
       </div>
 
       <Pagination

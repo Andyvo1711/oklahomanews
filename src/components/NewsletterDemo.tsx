@@ -12,10 +12,10 @@ export function NewsletterDemo() {
   }
 
   return (
-    <section aria-label="Newsletter signup" className="bg-prairie-paper">
+    <section aria-label="Newsletter signup" className="mt-6 bg-prairie-paper">
       <div className="mx-auto max-w-6xl px-4 py-10 md:px-8">
-        <div className="border border-border-stone bg-canvas-white p-6 md:p-8">
-          <h2 className="font-serif-heading text-xl font-semibold text-storm-charcoal">
+        <div className="flex flex-col items-center text-center">
+          <h2 className="font-serif-heading text-3xl text-storm-charcoal">
             Oklahoma, Delivered Clearly
           </h2>
           <p className="mt-2 max-w-xl text-sm text-muted-gray">
@@ -27,7 +27,7 @@ export function NewsletterDemo() {
               Thanks for your interest. Newsletter delivery is not connected yet.
             </p>
           ) : (
-            <form onSubmit={handleSubmit} className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <form onSubmit={handleSubmit} className="mt-5 flex w-full flex-col justify-center gap-3 sm:flex-row sm:items-center">
               <label htmlFor="newsletter-email" className="sr-only">
                 Email address
               </label>
@@ -38,7 +38,7 @@ export function NewsletterDemo() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
-                className="w-full max-w-sm border border-border-stone bg-canvas-white px-3 py-2 text-sm text-storm-charcoal focus:outline-none focus-visible:ring-2 focus-visible:ring-deep-sky sm:w-auto"
+                className="w-full max-w-sm border border-border-stone bg-canvas-white px-3 py-2 text-sm text-storm-charcoal focus:outline-none focus-visible:ring-2 focus-visible:ring-deep-sky sm:w-72"
               />
               <button
                 type="submit"
