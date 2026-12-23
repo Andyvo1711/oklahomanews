@@ -6,7 +6,7 @@ category: "finance-economy"
 region: "oklahoma-city-metro"
 date: "2026-12-18"
 coverImage: "/images/board-of-equalization-fy2028-initial-estimates.jpg"
-featured: false
+featured: true
 imageCredit: "Photo: Wikimedia Commons/James Johnson (CC BY-SA 3.0)"
 ---
 
